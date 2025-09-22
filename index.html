@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mystery Powders Investigation - Standards Alignment</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+            background-color: #f8f9fa;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            margin: 0;
+            font-size: 2.2em;
+        }
+        
+        .header p {
+            margin: 10px 0 0 0;
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        
+        .activity-overview {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .overview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 15px;
+        }
+        
+        .overview-item {
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 5px;
+            border-left: 4px solid #e74c3c;
+        }
+        
+        .overview-label {
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+        
+        .selector-container {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .state-selector {
+            margin-bottom: 20px;
+        }
+        
+        select {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            border: 2px solid #bdc3c7;
+            border-radius: 5px;
+            background-color: white;
+            color: #2c3e50;
+        }
+        
+        select:focus {
+            outline: none;
+            border-color: #e74c3c;
+            box-shadow: 0 0 5px rgba(231, 76, 60, 0.3);
+        }
+        
+        .standards-content {
+            display: none;
+            margin-top: 20px;
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        .standards-content.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .standard-item {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            overflow: hidden;
+        }
+        
+        .standard-header {
+            background: #e9ecef;
+            padding: 15px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background-color 0.3s;
+        }
+        
+        .standard-header:hover {
+            background: #dee2e6;
+        }
+        
+        .standard-code {
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        
+        .coverage-badge {
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        .full-coverage {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .partial-coverage {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .related-coverage {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+        
+        .standard-details {
+            padding: 15px;
+            display: none;
+        }
+        
+        .standard-details.expanded {
+            display: block;
+        }
+        
+        .expand-icon {
+            transition: transform 0.3s;
+        }
+        
+        .expand-icon.rotated {
+            transform: rotate(180deg);
+        }
+        
+        .standard-description {
+            margin-bottom: 10px;
+            font-style: italic;
+            color: #6c757d;
+        }
+        
+        .alignment-explanation {
+            color: #495057;
+        }
+        
+        .no-standards {
+            text-align: center;
+            color: #6c757d;
+            padding: 40px;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Mystery Powders Investigation</h1>
+        <p>Standards Alignment Tool</p>
+    </div>
+
+    <div class="activity-overview">
+        <h2>Activity Overview</h2>
+        <p><strong>Primary Target:</strong> PHS.1.3 - Conduct an investigation to determine the identity of unknown substances by comparing properties to known substances.</p>
+        
+        <div class="overview-grid">
+            <div class="overview-item">
+                <div class="overview-label">Grade Level</div>
+                <div>Physical Science (9th grade)</div>
+            </div>
+            <div class="overview-item">
+                <div class="overview-label">Duration</div>
+                <div>2-3 class periods</div>
+            </div>
+            <div class="overview-item">
+                <div class="overview-label">Activity Type</div>
+                <div>Qualitative Analysis Investigation</div>
+            </div>
+            <div class="overview-item">
+                <div class="overview-label">Key Concepts</div>
+                <div>Physical/chemical properties, systematic testing, substance identification</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="selector-container">
+        <div class="state-selector">
+            <label for="stateSelect"><strong>Select Your State Standards:</strong></label>
+            <select id="stateSelect" onchange="showStandards()">
+                <option value="">Choose a state...</option>
+                <option value="mississippi">Mississippi Science Standards</option>
+                <option value="ngss">Next Generation Science Standards (NGSS)</option>
+                <option value="texas">Texas Essential Knowledge and Skills (TEKS)</option>
+                <option value="california">California Science Standards</option>
+                <option value="florida">Florida Standards</option>
+                <option value="newyork">New York State Learning Standards</option>
+                <option value="virginia">Virginia Standards of Learning</option>
+                <option value="northcarolina">North Carolina Essential Standards</option>
+            </select>
+        </div>
+
+        <div id="standards-container">
+            <div class="no-standards">
+                <p>Select a state above to view relevant standards alignments.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const standardsData = {
+            mississippi: [
+                {
+                    code: "PHS.1.3",
+                    title: "Unknown Substance Identification",
+                    description: "Conduct an investigation to determine the identity of unknown substances by comparing properties to known substances.",
+                    coverage: "full",
+                    alignment: "This investigation directly implements PHS.1.3 by having students systematically test unknown powders using physical and chemical properties, compare results to reference standards, and identify each substance through evidence-based reasoning."
+                },
+                {
+                    code: "PHS.1.1",
+                    title: "Scientific Method and Investigation",
+                    description: "Apply scientific methodology to design and conduct controlled investigations.",
+                    coverage: "full",
+                    alignment: "Students design testing strategies, control variables by testing one property at a time, record systematic observations, and draw conclusions based on evidence - all core components of scientific methodology."
+                },
+                {
+                    code: "PHS.1.2",
+                    title: "Scientific Evidence and Reasoning",
+                    description: "Analyze and interpret data to provide evidence and reasoning in scientific arguments.",
+                    coverage: "partial",
+                    alignment: "Students analyze test results, interpret data patterns to identify substances, and provide evidence-based reasoning for their identifications, though focus is more on identification than argumentation."
+                },
+                {
+                    code: "PHS.2.1",
+                    title: "Physical and Chemical Properties",
+                    description: "Classify matter based on physical and chemical properties.",
+                    coverage: "full",
+                    alignment: "Students directly apply understanding of physical properties (solubility) and chemical properties (reactions with acid, base indicators) to classify and identify different substances."
+                }
+            ],
+            ngss: [
+                {
+                    code: "HS-PS1-3",
+                    title: "Chemical and Physical Properties",
+                    description: "Plan and conduct an investigation to gather evidence to compare the structure of substances at the bulk scale to infer the strength of electrical forces between particles.",
+                    coverage: "partial",
+                    alignment: "Students investigate properties of substances and compare behaviors, though the focus is on identification rather than inferring molecular-level electrical forces. The systematic property comparison provides foundation for understanding structure-property relationships."
+                },
+                {
+                    code: "MS-PS1-3",
+                    title: "Properties and Changes in Matter",
+                    description: "Gather and make sense of information to describe that synthetic materials come from natural resources and impact society.",
+                    coverage: "related",
+                    alignment: "While focused on identification rather than synthetic materials, students work with common household chemicals and can discuss how understanding material properties impacts product development and quality control."
+                },
+                {
+                    code: "HS-ETS1-1",
+                    title: "Engineering Design Problems",
+                    description: "Analyze major global challenges and specify criteria and constraints for solutions that account for societal needs.",
+                    coverage: "related",
+                    alignment: "The quality control laboratory scenario connects to real-world engineering challenges of ensuring product safety and quality, though the primary focus is on scientific investigation rather than engineering design."
+                }
+            ],
+            texas: [
+                {
+                    code: "IPC.5(A)",
+                    title: "Physical and Chemical Properties",
+                    description: "Identify and classify matter using physical and chemical properties.",
+                    coverage: "full",
+                    alignment: "Students directly apply knowledge of physical properties (solubility, appearance) and chemical properties (acid reactions, indicator responses) to classify and identify unknown matter samples."
+                },
+                {
+                    code: "IPC.2(I)",
+                    title: "Scientific Investigation",
+                    description: "Communicate valid conclusions supported by the data through methods such as lab reports, labeled drawings, graphic organizers, journals, summaries, oral reports, and technology-based reports.",
+                    coverage: "full",
+                    alignment: "Students document their investigation process, record systematic observations, create data tables, and communicate conclusions about substance identities through written reports and analysis."
+                },
+                {
+                    code: "IPC.1(A)",
+                    title: "Safe Laboratory Practices",
+                    description: "Demonstrate safe practices during laboratory and field investigations.",
+                    coverage: "partial",
+                    alignment: "Students practice safe handling of household chemicals, proper use of laboratory equipment, and appropriate disposal procedures, though safety is integrated rather than being the primary learning focus."
+                }
+            ],
+            california: [
+                {
+                    code: "HS-PS1-3",
+                    title: "Investigation of Matter Properties",
+                    description: "Plan and conduct an investigation to gather evidence to compare the structure of substances at the bulk scale to infer the strength of electrical forces between particles.",
+                    coverage: "partial",
+                    alignment: "Students conduct systematic investigations of substance properties and compare behaviors, providing foundation understanding for later connections between bulk properties and molecular-level forces."
+                },
+                {
+                    code: "MS-ETS1-1",
+                    title: "Engineering Design Process",
+                    description: "Define the criteria and constraints of a design problem with sufficient precision to ensure a successful solution.",
+                    coverage: "related",
+                    alignment: "Students must design efficient testing strategies within constraints of available materials and time, applying systematic problem-solving approaches similar to engineering design processes."
+                }
+            ],
+            florida: [
+                {
+                    code: "SC.912.P.8.5",
+                    title: "Properties of Matter",
+                    description: "Relate properties of atoms and their position in the periodic table to the properties of molecules formed when atoms bond together.",
+                    coverage: "related",
+                    alignment: "While this investigation focuses on macroscopic properties rather than atomic structure, students observe how different molecular structures (ionic vs. covalent compounds) exhibit different properties like solubility and reactivity."
+                },
+                {
+                    code: "SC.912.N.1.1",
+                    title: "Scientific Method Application",
+                    description: "Define a problem based on a specific body of knowledge, ask questions, and form reasonable hypotheses.",
+                    coverage: "full",
+                    alignment: "Students define the problem of identifying unknown substances, formulate hypotheses about identity based on initial observations, and test these hypotheses through systematic investigation."
+                },
+                {
+                    code: "SC.912.N.1.3",
+                    title: "Scientific Data and Evidence",
+                    description: "Recognize that the strength or usefulness of a scientific claim is evaluated through scientific argumentation, which depends on critical and logical thinking, and the active consideration of alternative explanations.",
+                    coverage: "partial",
+                    alignment: "Students evaluate the strength of their identification claims by considering multiple lines of evidence and alternative explanations when test results are ambiguous or contradictory."
+                }
+            ],
+            newyork: [
+                {
+                    code: "HS-PS1-3",
+                    title: "Matter Properties Investigation",
+                    description: "Plan and conduct an investigation to gather evidence to compare the structure of substances at the bulk scale.",
+                    coverage: "partial",
+                    alignment: "Students plan and conduct systematic investigations of substance properties, gathering evidence to compare different materials, though focus is on identification rather than structural analysis."
+                },
+                {
+                    code: "MS-ETS1-1",
+                    title: "Design Problem Solving",
+                    description: "Define the criteria and constraints of a design problem with sufficient precision to ensure a successful solution.",
+                    coverage: "related",
+                    alignment: "Students must design testing strategies that work within laboratory constraints while maximizing efficiency and accuracy, applying systematic problem-solving approaches."
+                }
+            ],
+            virginia: [
+                {
+                    code: "CH.1",
+                    title: "Scientific Investigation Skills",
+                    description: "The student will investigate and understand how to use laboratory apparatus and apply scientific methods.",
+                    coverage: "full",
+                    alignment: "Students apply scientific methods through systematic investigation design, hypothesis testing, data collection and analysis, and evidence-based conclusion drawing while using appropriate laboratory equipment safely."
+                },
+                {
+                    code: "CH.2",
+                    title: "Atomic Structure and Chemical Bonding",
+                    description: "The student will investigate and understand how atoms form compounds through chemical bonding.",
+                    coverage: "related",
+                    alignment: "While not directly studying bonding, students observe how different types of compounds (ionic, covalent, molecular) exhibit characteristic properties that relate to their bonding and structure."
+                },
+                {
+                    code: "PH.1",
+                    title: "Scientific Reasoning and Logic",
+                    description: "The student will demonstrate an understanding of scientific reasoning, logic, and the nature of science by planning and conducting investigations.",
+                    coverage: "partial",
+                    alignment: "Students demonstrate scientific reasoning by developing logical testing sequences, making evidence-based identifications, and understanding how systematic investigation leads to reliable conclusions."
+                }
+            ],
+            northcarolina: [
+                {
+                    code: "PSc.2.1.1",
+                    title: "Matter Classification",
+                    description: "Classify matter as elements, compounds, or mixtures based on how the atoms are packed together in them.",
+                    coverage: "related",
+                    alignment: "Students work with different types of compounds and can extend their observations to understand how atomic organization relates to observable properties like solubility and reactivity."
+                },
+                {
+                    code: "PSc.1.1.1",
+                    title: "Scientific Method",
+                    description: "Apply scientific method concepts to design controlled experiments and investigations.",
+                    coverage: "full",
+                    alignment: "Students apply scientific method by designing controlled testing procedures, systematically varying one property at a time, collecting data, and drawing evidence-based conclusions about substance identity."
+                },
+                {
+                    code: "PSc.1.1.4",
+                    title: "Scientific Communication",
+                    description: "Communicate scientific understanding using appropriate written and oral communication skills.",
+                    coverage: "partial",
+                    alignment: "Students practice scientific communication through systematic data recording, written analysis of results, and explanation of reasoning behind substance identifications."
+                }
+            ]
+        };
+
+        function showStandards() {
+            const select = document.getElementById('stateSelect');
+            const container = document.getElementById('standards-container');
+            const selectedState = select.value;
+            
+            if (!selectedState) {
+                container.innerHTML = '<div class="no-standards"><p>Select a state above to view relevant standards alignments.</p></div>';
+                return;
+            }
+            
+            const standards = standardsData[selectedState];
+            if (!standards || standards.length === 0) {
+                container.innerHTML = '<div class="no-standards"><p>No standards data available for this state.</p></div>';
+                return;
+            }
+            
+            let html = '<div class="standards-content active">';
+            
+            standards.forEach((standard, index) => {
+                const badgeClass = `${standard.coverage}-coverage`;
+                const badgeText = standard.coverage.charAt(0).toUpperCase() + standard.coverage.slice(1) + ' Coverage';
+                
+                html += `
+                    <div class="standard-item">
+                        <div class="standard-header" onclick="toggleStandard(${index})">
+                            <div>
+                                <span class="standard-code">${standard.code}</span>
+                                <span> - ${standard.title}</span>
+                            </div>
+                            <div>
+                                <span class="coverage-badge ${badgeClass}">${badgeText}</span>
+                                <span class="expand-icon" id="icon-${index}">▼</span>
+                            </div>
+                        </div>
+                        <div class="standard-details" id="details-${index}">
+                            <div class="standard-description">${standard.description}</div>
+                            <div class="alignment-explanation"><strong>Alignment:</strong> ${standard.alignment}</div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            html += '</div>';
+            container.innerHTML = html;
+        }
+        
+        function toggleStandard(index) {
+            const details = document.getElementById(`details-${index}`);
+            const icon = document.getElementById(`icon-${index}`);
+            
+            if (details.classList.contains('expanded')) {
+                details.classList.remove('expanded');
+                icon.classList.remove('rotated');
+            } else {
+                details.classList.add('expanded');
+                icon.classList.add('rotated');
+            }
+        }
+    </script>
+</body>
+</html>
